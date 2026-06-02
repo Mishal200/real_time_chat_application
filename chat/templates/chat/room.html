@@ -1,0 +1,115 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Instagram Chat</title>
+    <link rel="stylesheet" href="{% static 'chat/style.css' %}">
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+
+        <h2>Messages</h2>
+
+        {% for user in users %}
+        <div class="user-row">
+
+            <img src="{{ user.profile.image.url }}"
+                 class="sidebar-avatar">
+
+            <span>{{ user.username }}</span>
+
+            {% if user.profile.is_online %}
+            <span class="green-dot"></span>
+            {% endif %}
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <!-- Chat Area -->
+    <div class="chat-container">
+
+        <!-- Header -->
+        <div class="chat-header">
+
+            <img src="{{ request.user.profile.image.url }}"
+                 class="avatar">
+
+            <div>
+                <h3>{{ room_name }}</h3>
+                <span class="online">● Online</span>
+            </div>
+
+        </div>
+
+        <!-- Messages -->
+        <div id="chat-log" class="chat-messages">
+
+            {% for msg in messages %}
+
+            <div class="message received">
+
+                <img src="{{ msg.user.profile.image.url }}"
+                     class="message-avatar">
+
+                <div class="bubble">
+
+                    <strong>
+                        {{ msg.user.username }}
+                    </strong>
+
+                    <p>
+                        {{ msg.content }}
+                    </p>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- Typing -->
+        <div id="typing-indicator"></div>
+
+        <!-- Footer -->
+        <div class="chat-footer">
+
+            <button id="emoji-btn">
+                😊
+            </button>
+
+            <input
+                type="text"
+                id="chat-message-input"
+                placeholder="Type a message..."
+            >
+
+            <button id="chat-message-submit">
+                Send
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    const ROOM_NAME = "{{ room_name }}";
+</script>
+
+<script src="{% static 'chat/chat.js' %}"></script>
+
+</body>
+
+</html>

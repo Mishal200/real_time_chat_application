@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Chat Home</title>
+</head>
+
+<body>
+
+    <h1>Real Time Chat</h1>
+
+    <form onsubmit="enterRoom(event)">
+
+        <input
+            id="room-name"
+            type="text"
+            placeholder="Enter Room Name"
+        >
+
+        <button type="submit">
+            Join Chat
+        </button>
+
+    </form>
+
+    <script>
+
+    function enterRoom(event){
+
+        event.preventDefault();
+
+        const room =
+            document.getElementById(
+                "room-name"
+            ).value;
+
+        window.location.href =
+            "/chat/" + room + "/";
+    }
+
+    </script>
+
+</body>
+
+</html>
